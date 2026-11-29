@@ -28,6 +28,7 @@ The platform also provides model comparison analytics, helping users compare the
 | Kaggle Training Notebook | [PCB Fault Part Detection](https://www.kaggle.com/code/pravinpatil105/pcb-fault-part-detection) |
 | Hugging Face API | [PCB Defect Detection API](https://huggingface.co/spaces/PravinPatil007/pcb-defect-detection-api) |
 | Model Repository | [PravinPatil007/pcb-defect-detection-api](https://huggingface.co/PravinPatil007/pcb-defect-detection-api/tree/main) |
+| Dataset | [Deep PCB](https://www.kaggle.com/datasets/tphclunpeaconist/deeppcb) |
 | Developer Portfolio | [pravinpatil.netlify.app](https://pravinpatil.netlify.app/) |
 | GitHub Profile | [PravinPatil07](https://github.com/PravinPatil07) |
 
