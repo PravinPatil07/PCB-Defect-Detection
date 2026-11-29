@@ -107,6 +107,7 @@ Project screenshots are available in the `docs/` directory.
 ### 3. Inspection Analytics and Model Comparison
 
 ![PCBVision Analytics](docs/pcbvision-analytics.png)
+![PCBVision Analytics](docs/pcbvision-analytics_1.png)
 
 ## Project Architecture
 
