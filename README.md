@@ -98,7 +98,7 @@ Project screenshots are available in the `docs/` directory.
 
 ### 1. PCB Image Input
 
-![PCB Input](docs/pcbvision-input.png)
+![PCB Input](docs/pcbvision-input.jpg)
 
 ### 2. PCB Defect Detection Output
 
