@@ -1,0 +1,756 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#100d20">
+
+    <title>PCBVision AI | Defect Detection</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+    <!-- BACKGROUND EFFECTS -->
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+
+    <div class="app-container">
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    <span>PCB</span>
+                </div>
+
+                <div>
+                    <h1>PCBVision<span> AI</span></h1>
+                    <p>Intelligent PCB Inspection</p>
+                </div>
+
+            </div>
+
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                <span id="systemStatus">CONNECTING</span>
+            </div>
+
+        </header>
+
+
+        <!-- HERO SECTION -->
+
+        <section class="hero">
+
+            <div class="hero-tag">
+                <span class="tag-icon">✦</span>
+                COMPUTER VISION POWERED
+            </div>
+
+            <h2>
+                Detect defects.<br>
+                <span>Build perfection.</span>
+            </h2>
+
+            <p class="hero-description">
+                Upload your PCB image and let four advanced AI models
+                inspect it. View the highest-confidence detection,
+                compare model performance, and download your
+                annotated inspection result.
+            </p>
+
+        </section>
+
+
+        <!-- MAIN WORKSPACE -->
+
+        <main class="workspace">
+
+
+            <!-- UPLOAD PANEL -->
+
+            <section class="panel upload-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <span class="section-label">01 / INPUT</span>
+                        <h3>PCB Image</h3>
+                    </div>
+
+                    <span class="panel-icon">↥</span>
+
+                </div>
+
+
+                <!-- IMAGE UPLOAD -->
+
+                <div
+                    class="upload-zone"
+                    id="uploadZone"
+                >
+
+                    <input
+                        type="file"
+                        id="imageInput"
+                        accept="image/png,image/jpeg,image/webp"
+                        hidden
+                    >
+
+
+                    <!-- UPLOAD CONTENT -->
+
+                    <div
+                        class="upload-content"
+                        id="uploadContent"
+                    >
+
+                        <div class="upload-icon">
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                aria-hidden="true"
+                            >
+
+                                <path
+                                    d="M12 16V4M7 9L12 4L17 9"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+
+                                <path
+                                    d="M4 16V19C4 19.55 4.45 20 5 20H19C19.55 20 20 19.55 20 19V16"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    stroke-linecap="round"
+                                />
+
+                            </svg>
+
+                        </div>
+
+                        <h4>Drop your PCB image here</h4>
+
+                        <p>
+                            or click to browse your files
+                        </p>
+
+                        <span class="file-support">
+                            PNG · JPG · WEBP · Max 12 MB
+                        </span>
+
+                    </div>
+
+
+                    <!-- IMAGE PREVIEW -->
+
+                    <div
+                        class="preview-container hidden"
+                        id="previewContainer"
+                    >
+
+                        <img
+                            id="previewImage"
+                            alt="Uploaded PCB preview"
+                        >
+
+                        <button
+                            class="remove-image"
+                            id="removeImage"
+                            type="button"
+                            aria-label="Remove image"
+                        >
+                            ×
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FILE INFORMATION -->
+
+                <div
+                    class="file-info hidden"
+                    id="fileInfo"
+                >
+
+                    <div class="file-icon">
+                        IMG
+                    </div>
+
+                    <div class="file-details">
+
+                        <span id="fileName">
+                            PCB Image
+                        </span>
+
+                        <small id="fileSize">
+                            0 KB
+                        </small>
+
+                    </div>
+
+                    <span class="file-check">
+                        ✓
+                    </span>
+
+                </div>
+
+
+                <!-- ANALYZE BUTTON -->
+
+                <button
+                    class="primary-button"
+                    id="analyzeButton"
+                    disabled
+                >
+
+                    <span class="button-text">
+                        Analyze PCB
+                    </span>
+
+                    <span class="button-arrow">
+                        →
+                    </span>
+
+                </button>
+
+
+                <p class="upload-note">
+                    <span>🔒</span>
+                    Image is processed through your Flask server.
+                </p>
+
+            </section>
+
+
+
+            <!-- DETECTION RESULT PANEL -->
+
+            <section class="panel result-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <span class="section-label">02 / OUTPUT</span>
+                        <h3>Detection Result</h3>
+                    </div>
+
+                    <span
+                        class="result-indicator"
+                        id="resultIndicator"
+                    >
+                        WAITING
+                    </span>
+
+                </div>
+
+
+                <!-- RESULT IMAGE CANVAS -->
+
+                <div
+                    class="result-canvas"
+                    id="resultCanvas"
+                >
+
+                    <!-- EMPTY STATE -->
+
+                    <div
+                        class="empty-result"
+                        id="emptyResult"
+                    >
+
+                        <div class="empty-illustration">
+
+                            <div class="scan-circle">
+
+                                <div class="scan-inner">
+                                    <span>PCB</span>
+                                </div>
+
+                            </div>
+
+                            <div class="scan-line"></div>
+
+                        </div>
+
+                        <h4>Ready for inspection</h4>
+
+                        <p>
+                            Your annotated image will<br>
+                            appear here after analysis.
+                        </p>
+
+                    </div>
+
+
+                    <!-- ANNOTATED OUTPUT IMAGE -->
+
+                    <img
+                        id="resultImage"
+                        class="hidden"
+                        alt="PCB defect detection result"
+                    >
+
+                </div>
+
+
+                <!-- RESULT ACTIONS -->
+
+                <div
+                    class="result-footer hidden"
+                    id="resultFooter"
+                >
+
+                    <div class="best-model-copy">
+
+                        <span class="result-model">
+                            BEST MODEL
+                        </span>
+
+                        <strong id="bestModelName">
+                            YOLO11s
+                        </strong>
+
+                    </div>
+
+
+                    <div class="result-actions">
+
+                        <!-- ZOOM IMAGE -->
+
+                        <button
+                            class="secondary-button"
+                            id="zoomImageButton"
+                            type="button"
+                        >
+                            ⌕ Zoom
+                        </button>
+
+
+                        <!-- DOWNLOAD IMAGE -->
+
+                        <button
+                            class="secondary-button download-button"
+                            id="downloadImageButton"
+                            type="button"
+                        >
+                            ↓ Download Image
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+
+        <!-- INSPECTION ANALYTICS -->
+
+        <section
+            class="metrics-section hidden"
+            id="metricsSection"
+        >
+
+            <div class="metrics-heading">
+
+                <div>
+                    <span class="section-label">03 / ANALYTICS</span>
+                    <h3>Inspection Summary</h3>
+                </div>
+
+                <span class="live-label">
+                    ● RESULTS
+                </span>
+
+            </div>
+
+
+            <!-- METRICS GRID -->
+
+            <div class="metrics-grid">
+
+
+                <!-- CONFIDENCE GRAPH -->
+
+                <div class="metric-card confidence-card">
+
+                    <div class="metric-top">
+
+                        <span>Best Confidence</span>
+
+                        <span class="metric-symbol">
+                            ◎
+                        </span>
+
+                    </div>
+
+
+                    <!-- CIRCULAR CONFIDENCE GRAPH -->
+
+                    <div
+                        class="confidence-gauge"
+                        id="confidenceGauge"
+                    >
+
+                        <div class="gauge-inner">
+
+                            <div class="gauge-number">
+
+                                <span id="bestConfidence">
+                                    0.00
+                                </span>
+
+                                <small>%</small>
+
+                            </div>
+
+                            <span class="gauge-caption">
+                                CONFIDENCE
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <p class="metric-caption">
+                        Highest model confidence
+                    </p>
+
+                </div>
+
+
+
+                <!-- DEFECT COUNT -->
+
+                <div class="metric-card">
+
+                    <div class="metric-top">
+
+                        <span>Defects Found</span>
+
+                        <span class="metric-symbol">
+                            ⌕
+                        </span>
+
+                    </div>
+
+                    <div class="metric-value">
+
+                        <span id="totalDefects">
+                            0
+                        </span>
+
+                    </div>
+
+                    <p class="metric-caption">
+                        Detected objects
+                    </p>
+
+                </div>
+
+
+
+                <!-- INFERENCE TIME -->
+
+                <div class="metric-card">
+
+                    <div class="metric-top">
+
+                        <span>Inference Time</span>
+
+                        <span class="metric-symbol">
+                            ◷
+                        </span>
+
+                    </div>
+
+                    <div class="metric-value">
+
+                        <span id="inferenceTime">
+                            0
+                        </span>
+
+                        <small>ms</small>
+
+                    </div>
+
+                    <p class="metric-caption">
+                        Selected model
+                    </p>
+
+                </div>
+
+
+
+                <!-- MODELS COMPLETED -->
+
+                <div class="metric-card">
+
+                    <div class="metric-top">
+
+                        <span>Models Completed</span>
+
+                        <span class="metric-symbol">
+                            ✦
+                        </span>
+
+                    </div>
+
+                    <div class="metric-value">
+
+                        <span id="modelsCompleted">
+                            0
+                        </span>
+
+                        <small>/ 4</small>
+
+                    </div>
+
+                    <p class="metric-caption">
+                        AI model comparison
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- MODEL COMPARISON GRAPH -->
+
+        <section
+            class="comparison-section hidden"
+            id="comparisonSection"
+        >
+
+            <div class="metrics-heading">
+
+                <div>
+                    <span class="section-label">04 / PERFORMANCE</span>
+                    <h3>Model Comparison</h3>
+                </div>
+
+                <span class="comparison-caption">
+                    Average detection confidence
+                </span>
+
+            </div>
+
+
+            <!-- MODEL GRAPH IS GENERATED BY app.js -->
+
+            <div
+                class="model-list"
+                id="modelList"
+            >
+
+            </div>
+
+
+            <p class="comparison-note">
+                Confidence represents average detection confidence
+                returned by the model. It is not a calibrated
+                probability of overall image correctness.
+            </p>
+
+        </section>
+
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            <div class="footer-brand">
+                PCBVision AI
+            </div>
+
+            <p>
+                Powered by YOLO · Faster R-CNN · Fusion
+            </p>
+
+            <span class="footer-version">
+                Flask · Hugging Face
+            </span>
+
+        </footer>
+
+
+
+        <!-- TOAST NOTIFICATION -->
+
+        <div
+            class="toast"
+            id="toast"
+            role="alert"
+        ></div>
+
+    </div>
+
+
+
+    <!-- ======================================
+         IMAGE ZOOM VIEWER
+    ======================================= -->
+
+    <div
+        class="image-viewer hidden"
+        id="imageViewer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="PCB output image viewer"
+    >
+
+
+        <!-- VIEWER TOOLBAR -->
+
+        <div class="viewer-toolbar">
+
+            <div>
+
+                <strong>
+                    PCB Detection Result
+                </strong>
+
+                <span class="viewer-subtitle">
+                    IMAGE VIEWER
+                </span>
+
+            </div>
+
+
+            <div class="viewer-controls">
+
+
+                <!-- ZOOM OUT -->
+
+                <button
+                    id="zoomOut"
+                    type="button"
+                    aria-label="Zoom out"
+                >
+                    −
+                </button>
+
+
+                <!-- ZOOM LEVEL -->
+
+                <span id="zoomLevel">
+                    100%
+                </span>
+
+
+                <!-- ZOOM IN -->
+
+                <button
+                    id="zoomIn"
+                    type="button"
+                    aria-label="Zoom in"
+                >
+                    +
+                </button>
+
+
+                <!-- FIT IMAGE -->
+
+                <button
+                    id="fitImage"
+                    type="button"
+                >
+                    Fit
+                </button>
+
+
+                <!-- DOWNLOAD FROM VIEWER -->
+
+                <button
+                    id="viewerDownload"
+                    type="button"
+                >
+                    ↓ Download
+                </button>
+
+
+                <!-- CLOSE VIEWER -->
+
+                <button
+                    id="closeViewer"
+                    type="button"
+                    aria-label="Close image viewer"
+                >
+                    ×
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- IMAGE VIEWER STAGE -->
+
+        <div
+            class="viewer-stage"
+            id="viewerStage"
+        >
+
+            <div
+                class="viewer-image-wrapper"
+                id="viewerImageWrapper"
+            >
+
+                <img
+                    id="zoomedImage"
+                    alt="Zoomed annotated PCB image"
+                >
+
+            </div>
+
+        </div>
+
+
+
+        <!-- VIEWER INSTRUCTIONS -->
+
+        <p class="viewer-hint">
+            Scroll to zoom · Drag to move · Press ESC to close
+        </p>
+
+    </div>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="/app.js"></script>
+
+</body>
+
+</html>
