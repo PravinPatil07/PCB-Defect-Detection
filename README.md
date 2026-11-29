@@ -143,11 +143,9 @@ PCBVision-AI/
 ├── app.py
 ├── app.js
 ├── style.css
-├── templates/
-│   └── index.html
+├── index.html
+│    
 │
-├── static/
-│   └── assets/
 │
 ├── docs/
 │   ├── pcbvision-input.png
